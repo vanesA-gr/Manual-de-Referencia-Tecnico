@@ -7,6 +7,10 @@ class Proyecto(models.Model):
     nombre = models.CharField(max_length=100) #campo de texto(varchar)
     descripcion = models.TextField() #campo de texto largo
     duracion = models.IntegerField() #campo numerico
+    imagen = models.ImageField(upload_to='img/', default='img/logo.avif')
+
+    def __str__(self):
+        return self.nombre
 
 class Tarea(models.Model):
     PRIORIDAD_CHOICES = [
@@ -38,3 +42,6 @@ class Tarea(models.Model):
         choices=ESTADO_CHOICES,
         default='PENDIENTE'
     )
+
+def __str__(self):
+    return self.titulo + "(" + self.proyecto.nombre + ")"
